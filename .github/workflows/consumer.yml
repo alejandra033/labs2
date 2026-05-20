@@ -1,0 +1,38 @@
+name: Proyecto Principal Node.js
+
+# Este workflow se ejecuta al hacer push a la rama main o manualmente
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  # 1. Llamamos al reusable workflow pasando el input para Node 18
+  prueba-node-18:
+    uses: ./.github/workflows/reusable-node.yml
+    with:
+      node-version: '18'
+
+  # 2. Llamamos al reusable workflow pasando el input para Node 20
+  prueba-node-20:
+    uses: ./.github/workflows/reusable-node.yml
+    with:
+      node-version: '20'
+
+  # 3. Lógica adicional propia y consumo de outputs
+  reporte-final:
+    # Este job espera a que terminen los dos anteriores para ejecutarse
+    needs: [prueba-node-18, prueba-node-20]
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Consumir outputs
+        run: |
+          echo "=== REPORTE DE RESULTADOS ==="
+          echo "Estado de tests en Node 18: ${{ needs.prueba-node-18.outputs.test-outcome }}"
+          echo "Estado de tests en Node 20: ${{ needs.prueba-node-20.outputs.test-outcome }}"
+          
+      - name: Añadir lógica adicional propia
+        run: |
+          echo "Ejecutando tareas exclusivas de este proyecto consumidor..."
+          echo "Por ejemplo: Notificar a Slack o desencadenar un despliegue."

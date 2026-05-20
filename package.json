@@ -1,0 +1,24 @@
+{
+  "name": "labs2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejandra033/labs2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alejandra033/labs2/issues"
+  },
+  "homepage": "https://github.com/alejandra033/labs2#readme",
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}
